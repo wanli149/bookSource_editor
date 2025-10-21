@@ -86,6 +86,12 @@ const pull = () => {
         type: "error",
       });
     }
+  }).catch((error) => {
+    // Handle the case when backend is not available
+    ElMessage({
+      message: "无法连接到后端服务，请确保 Legado 应用已启动并启用了 Web 服务",
+      type: "warning",
+    });
   });
 };
 
@@ -126,6 +132,12 @@ const push = () => {
         type: "error",
       });
     }
+  }).catch((error) => {
+    // Handle the case when backend is not available
+    ElMessage({
+      message: "无法连接到后端服务，请确保 Legado 应用已启动并启用了 Web 服务",
+      type: "warning",
+    });
   });
 };
 
@@ -181,6 +193,12 @@ const saveSource = () => {
           type: "error",
         });
       }
+    }).catch((error) => {
+      // Handle the case when backend is not available
+      ElMessage({
+        message: "无法连接到后端服务，请确保 Legado 应用已启动并启用了 Web 服务",
+        type: "warning",
+      });
     });
   } else {
     ElMessage({
